@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#100d1b">
+  <title>Our Little World</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <main class="app">
+    <section id="authView" class="auth card">
+      <div class="brand-mark">♡</div>
+      <h1>Our Little World</h1>
+      <p class="muted">A little space for your conversations.</p>
+      <div class="tabs"><button class="tab active" id="loginTab">Log in</button><button class="tab" id="signupTab">Create account</button></div>
+      <form id="authForm">
+        <label>Email<input id="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+        <label>Password<input id="password" type="password" autocomplete="current-password" minlength="6" required placeholder="At least 6 characters"></label>
+        <button class="primary full" type="submit" id="authSubmit">Log in</button>
+      </form>
+      <button class="link-button" id="forgotBtn">Forgot password?</button>
+      <p class="status" id="authStatus"></p>
+    </section>
+
+    <section id="profileView" class="profile-setup card hidden">
+      <div class="brand-mark">♡</div><h1>Set up your profile</h1>
+      <p class="muted">Choose the name people will see. A profile picture is optional.</p>
+      <form id="profileForm">
+        <div class="avatar-preview" id="avatarPreview">＋</div>
+        <label class="file-label">Add profile picture (optional)<input id="avatarFile" type="file" accept="image/*"></label>
+        <label>Username<input id="username" maxlength="32" required placeholder="Your display name"></label>
+        <button class="primary full" type="submit">Save profile</button>
+      </form>
+      <p class="status" id="profileStatus"></p>
+    </section>
+
+    <section id="mainView" class="main hidden">
+      <header class="topbar">
+        <div class="brand"><span class="brand-mark small">♡</span><div><strong>Our Little World</strong><small id="welcomeText">Your private chat space</small></div></div>
+        <button class="icon-btn" id="settingsBtn" aria-label="Settings" title="Settings">⚙</button>
+      </header>
+      <div class="workspace">
+        <aside class="sidebar">
+          <div class="profile-line"><div id="myAvatar" class="mini-avatar">♡</div><div class="profile-label"><strong id="myUsername">User</strong><small id="myEmail"></small></div></div>
+          <details class="room-action"><summary>＋ Create a room</summary><form id="createForm"><input id="newRoomName" maxlength="50" placeholder="Room name" required><button class="primary full">Create room</button></form></details>
+          <details class="room-action"><summary>↗ Join a room</summary><form id="joinForm"><input id="joinCode" maxlength="12" placeholder="Enter room code" required><button class="primary full">Join room</button></form></details>
+          <div class="history-head"><strong>Your rooms</strong><button class="text-btn" id="refreshRooms">Refresh</button></div>
+          <div id="roomList" class="room-list"></div>
+          <p class="muted tiny">Room codes let invited people join your room.</p>
+        </aside>
+        <section class="chat-panel">
+          <div id="emptyState" class="empty"><div class="empty-icon">♡</div><h2>Your little world starts here</h2><p>Create a room or join one with a room code.</p></div>
+          <div id="chatView" class="chat-view hidden">
+            <div class="chat-head"><div><strong id="roomTitle">Room</strong><small id="roomCodeLabel"></small></div><button class="secondary" id="shareCodeBtn">↗ Share code</button></div>
+            <div id="messages" class="messages"></div>
+            <form id="messageForm" class="composer"><input id="messageInput" maxlength="2000" autocomplete="off" placeholder="Write a message…" required><button class="primary" aria-label="Send">➤</button></form>
+          </div>
+        </section>
+      </div>
+      <div id="settingsPanel" class="settings hidden">
+        <div class="settings-card">
+          <div class="settings-head"><h2>Settings</h2><button class="icon-btn" id="closeSettings">×</button></div>
+          <div class="settings-profile"><div id="settingsAvatar" class="settings-avatar">♡</div><div><strong id="settingsName"></strong><small id="settingsEmail"></small></div></div>
+          <form id="editProfileForm">
+            <label>Username<input id="editUsername" maxlength="32" required></label>
+            <label>Change profile picture (optional)<input id="editAvatarFile" type="file" accept="image/*"></label>
+            <button class="secondary full">Save profile</button>
+          </form>
+          <div class="setting-row"><div><strong>Appearance</strong><small>Choose your preferred theme</small></div><select id="themeSelect"><option value="dark">Dark mode</option><option value="light">Light mode</option></select></div>
+          <button class="danger full" id="logoutBtn">Log out</button>
+          <p class="status" id="settingsStatus"></p>
+        </div>
+      </div>
+      <div class="toast" id="toast"></div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body></html>
